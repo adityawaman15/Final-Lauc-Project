@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Labs – K-Map Simulation</title>
+
+<style>
+/* Same styling as homepage */
+body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#fff; color:#1e293b;}
+.header{position:sticky;top:0;background:#fff;border-bottom:4px solid #f97316;padding:12px 24px;}
+.header h1{margin:0;font-size:20px;color:#2563eb;}
+.main{display:flex;min-height:calc(100vh - 70px);}
+.sidebar{width:240px;background:#f8fafc;border-right:1px solid #e2e8f0;}
+.sidebar a{display:block;padding:14px 20px;text-decoration:none;color:#1e293b;font-weight:500;border-left:4px solid transparent;}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:#2563eb;border-left:4px solid #f97316;}
+.content{flex:1;padding:30px;}
+.section-title{font-size:22px;color:#2563eb;border-bottom:2px solid #e5e7eb;padding-bottom:6px;margin-bottom:20px;}
+.kmap-box{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:25px;box-shadow:0 6px 15px rgba(0,0,0,0.06);}
+label{font-weight:600;margin-top:12px;display:block;}
+input,select,button{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #cbd5f5;}
+button{margin-top:20px;background:#2563eb;color:#fff;font-weight:600;border:none;cursor:pointer;}
+button:hover{background:#1d4ed8;}
+.output{background:#f1f5f9;padding:12px;border-radius:6px;margin-top:15px;font-family:Consolas,monospace;}
+.error{background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;padding:10px;border-radius:6px;margin-top:12px;display:none;}
+table{border-collapse:collapse;margin:25px auto;}
+th,td{border:1px solid #94a3b8;padding:10px 14px;text-align:center;}
+th{background:#e2e8f0;}
+td.one{background:#dcfce7;font-weight:700;}
+.footer{background:#0f172a;color:#e5e7eb;text-align:center;padding:12px;font-size:13px;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Chemical Engineering → Numerical Methods → K-Map Simulation</h1>
+</div>
+
+<div class="main">
+
+  <div class="sidebar">
+    <a href="test.html" >Aim</a>
+    <a href = "theory.html">Theory</a>
+    <a href = "pretest.html">Pretest</a>
+    <a href = "procedure.html">Procedure</a>
+    <a class="active">Simulation</a>
+    <a href = "posttest.html">Posttest</a>
+    <a href = "references.html">References</a>
+    <a href = "contributors.html">Contributors</a>
+    <a>Feedback</a>
+  </div>
+
+  <div class="content">
+
+    <div class="section-title">Simulation</div>
+
+    <div class="kmap-box">
+      <label>Number of Variables</label>
+      <select id="vars">
+        <option value="2">2 Variables</option>
+        <option value="3">3 Variables</option>
+        <option value="4">4 Variables</option>
+      </select>
+
+      <label>Minterms (comma separated)</label>
+      <input id="minterms" placeholder="Example: 1,3,5,7">
+
+      <button onclick="solve()">Solve</button>
+
+      <div class="error" id="errorMsg"></div>
+      <div class="output" id="canonical"></div>
+      <div class="output" id="minimized"></div>
+      <div id="kmap"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  © Virtual Labs, Mini
